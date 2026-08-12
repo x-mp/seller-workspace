@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+secrets/
+runtime-data/
+imports/
+artifacts/
+reports/
+backups/
+.cache/
+.codex/skills/
+.codex-log/
+__pycache__/
+*.py[cod]
+*.dump
+*.sql.gz

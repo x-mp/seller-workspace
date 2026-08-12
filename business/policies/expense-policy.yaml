@@ -1,0 +1,10 @@
+schema_version: 1
+status: draft
+currency: RUB
+tax_policy: null
+packaging_rules: []
+inbound_logistics_rules: []
+handling_rules: []
+advertising_allocation_policy: null
+other_variable_cost_rules: []
+# Import confirmed values into versioned Data Platform costs/rules.

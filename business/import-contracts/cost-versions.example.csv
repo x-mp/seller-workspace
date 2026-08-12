@@ -1,0 +1,2 @@
+tenant_id,account_id,product_id,sku_id,cost_type,amount,currency,effective_from,source_ref,status
+default,wb-main,00000000-0000-0000-0000-000000000000,,cogs,0,RUB,2026-01-01,owner-confirmed:replace-me,draft

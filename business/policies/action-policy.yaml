@@ -1,0 +1,12 @@
+schema_version: 1
+status: draft
+approval_required:
+  price_change: true
+  promotion_join: true
+  advertising_change: true
+  content_publish: true
+  supply_submission: true
+  customer_reply_publish: true
+approval_expiry_hours: 24
+default_rollback_required: true
+prohibited_actions: []

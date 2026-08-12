@@ -1,0 +1,20 @@
+schema_version: 1
+workspace_role: seller_interaction
+tenant_id: default
+accounts:
+  - {marketplace: wildberries, account_id: wb-main, status: draft}
+business_profile: business/identity.yaml
+goals: business/goals.yaml
+policies:
+  expenses: business/policies/expense-policy.yaml
+  actions: business/policies/action-policy.yaml
+skill_directory: skills
+script_directory: scripts
+document_directory: documents
+process_directory: processes
+runtime: {data_directory: runtime-data, artifact_directory: artifacts, import_directory: imports}
+connections:
+  data_platform: {url_env: DATA_PLATFORM_URL, default_url: "http://127.0.0.1:8080"}
+  memory: {url_env: MEMORY_API_URL, default_url: "http://127.0.0.1:8090"}
+  platform_root: {path_env: MARKETPLACE_PLATFORM_ROOT}
+  deployment_root: {path_env: MARKETPLACE_DEPLOY_ROOT}

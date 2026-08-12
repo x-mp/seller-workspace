@@ -1,0 +1,9 @@
+schema_version: 1
+status: draft
+effective_from: null
+objective: contribution_profit
+targets: []
+constraints: {minimum_margin: null, advertising_budget: null, cash_limit: null, maximum_stockout_risk: null}
+risk_tolerance: medium
+strategic_products: []
+exit_products: []

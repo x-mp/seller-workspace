@@ -1,0 +1,2 @@
+tenant_id,account_id,product_id,sku_id,supplier_ref,moq_units,box_multiple_units,lead_time_days,safety_stock_days,max_order_units,production_units_per_day,status
+default,wb-main,00000000-0000-0000-0000-000000000000,,supplier-ref,0,1,0,0,,,draft

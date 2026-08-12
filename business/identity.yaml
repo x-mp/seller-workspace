@@ -1,0 +1,11 @@
+schema_version: 1
+status: draft
+legal_identity_ref: null
+display_name: null
+marketplaces:
+  - {marketplace: wildberries, account_id: wb-main}
+business_model: null
+categories: []
+brands: []
+sales_channels: []
+notes: []

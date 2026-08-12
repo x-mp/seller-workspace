@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seller Business Rules"
+  short_description: "Apply confirmed seller-specific rules"
+  default_prompt: "Apply the confirmed rules from this seller workspace to the current marketplace task."
