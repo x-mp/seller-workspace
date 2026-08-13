@@ -5,9 +5,13 @@ version: 0.1.0
 status: draft
 purpose: Одна узкая операция и её проверяемый результат.
 kind: cli
-entrypoint: [python3, main.py]
+image:
+  dockerfile: Dockerfile
 runtime:
   timeout_seconds: 120
+  memory_mb: 512
+  cpus: 1.0
+  pids_limit: 128
 permissions:
   network_hosts: []
   data_platform_api: []
@@ -19,6 +23,7 @@ permissions:
 contracts:
   input_schema: schemas/input.json
   output_schema: schemas/output.json
-commands:
-  healthcheck: [python3, main.py, --health]
-  test: [python3, -m, unittest, discover, -s, tests]
+schedule:
+  enabled: false
+  expression: null
+  timezone: UTC

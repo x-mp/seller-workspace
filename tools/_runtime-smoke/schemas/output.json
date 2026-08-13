@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["status", "run_count", "input"],
+  "properties": {
+    "status": {"const": "ok"},
+    "run_count": {"type": "integer", "minimum": 1},
+    "input": {"type": "object"}
+  },
+  "additionalProperties": false
+}

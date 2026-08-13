@@ -1,4 +1,4 @@
-.PHONY: status skills verify validate-imports tools-list tools-check tool-run
+.PHONY: status skills verify validate-imports tools-list tools-check tools-smoke tool-run
 
 DEPLOY_ROOT ?= ../marketplace-deploy
 PLATFORM_ROOT ?= ../wb_assistant
@@ -23,5 +23,8 @@ tools-check:
 	python3 scripts/manage_tools.py check
 
 tool-run:
-	@test -n "$(TOOL)" || (echo "Usage: make tool-run TOOL=<tool-id> [ARGS='...']" >&2; exit 2)
-	python3 scripts/manage_tools.py run "$(TOOL)" --args "$(ARGS)"
+	@test -n "$(TOOL)" -a -n "$(INPUT)" || (echo "Usage: make tool-run TOOL=<tool-id> INPUT=<input.json>" >&2; exit 2)
+	python3 scripts/manage_tools.py run "$(TOOL)" --input "$(INPUT)"
+
+tools-smoke:
+	python3 scripts/manage_tools.py smoke

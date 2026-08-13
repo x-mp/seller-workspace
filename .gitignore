@@ -3,6 +3,7 @@
 !.env.example
 secrets/
 runtime-data/
+tools/.images/
 imports/
 artifacts/
 reports/

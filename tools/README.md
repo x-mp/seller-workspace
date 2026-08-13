@@ -49,18 +49,21 @@ seller workspace. Код и manifests версионируются в private Gi
 ```bash
 make tools-list
 make tools-check
-make tool-run TOOL=competitor-card-compare ARGS='--input request.json'
+make tools-smoke
+make tool-run TOOL=competitor-card-compare INPUT=request.json
 ```
 
 ## Ограничения по умолчанию
 
-- сеть считается запрещённой; необходимые host names перечисляются явно;
+- сеть выключена (`--network none`). Tool с сетью получит отдельный заранее
+  настроенный network profile; одного имени host в manifest недостаточно;
 - прямой доступ к PostgreSQL и Docker volumes запрещён;
 - кабинет и Data Platform доступны только через документированный API;
 - `cabinet_write: false` для аналитических tools;
 - секреты задаются именами env-переменных, значения никогда не пишутся в manifest;
-- команда запуска — массив аргументов, shell не используется;
-- обязателен timeout; процесс запускается из каталога конкретного tool;
+- shell не используется; код запускается только из собранного Docker image;
+- root filesystem контейнера read-only, Linux capabilities сняты, включён
+  `no-new-privileges`, заданы memory/CPU/PID limits и timeout;
 - полный результат сохраняется в Data Platform/MinIO, а task card содержит только
   вывод и стабильные ссылки.
 
@@ -69,11 +72,29 @@ Tool с `cabinet_write: true` является только технически
 подготовленное action, точный owner approval и action audit, затем используется
 отдельный контролируемый executor.
 
-Manifest — проверяемая декларация, а не полноценная OS-песочница. Текущий runner
-фильтрует env, не использует shell, ограничивает рабочий каталог и время, но не
-может технически запретить процессу сеть или чтение других файлов. Для tool с
-недоверенным кодом, сетью или чувствительными данными обязателен отдельный
-container profile с read-only filesystem, network allowlist и resource limits.
+## Контракт запуска
+
+```text
+runtime-data/tool-runs/<tool-id>/<run-id>/
+├── input.json
+└── output/result.json
+
+runtime-data/tool-state/<tool-id>/
+└── ... локальное долговременное состояние tool ...
+```
+
+В контейнере вход доступен как `/run/input/input.json` только для чтения, выходной
+каталог — `/run/output`, состояние — `/state`. Успешный tool обязан создать
+`/run/output/result.json`. Состояние предназначено для cursor, cache и технических
+checkpoint, но не заменяет Data Platform и Seller Memory.
+
+Разовый запуск выполняется вручную. Регулярный запуск настраивается cron или
+systemd timer и вызывает ту же команду `make tool-run`; поэтому результат и
+ограничения не зависят от способа запуска. Scheduler не хранит бизнес-логику.
+
+Docker существенно ограничивает процесс, но не делает недоверенный код абсолютно
+безопасным. Network-enabled tools и инструменты с чувствительными данными требуют
+отдельного review и runtime profile.
 
 ## Что реализовывать первым
 
