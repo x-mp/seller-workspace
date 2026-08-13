@@ -7,6 +7,14 @@ imports/
 artifacts/
 reports/
 backups/
+documents/inbox/*
+documents/processing/*
+documents/review/*
+documents/archive/*
+!documents/inbox/.gitkeep
+!documents/processing/.gitkeep
+!documents/review/.gitkeep
+!documents/archive/.gitkeep
 .cache/
 .codex/skills/
 .codex-log/
