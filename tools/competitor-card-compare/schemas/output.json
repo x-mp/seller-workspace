@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["status", "focal_id", "benchmarks", "focal_metrics", "observable_gaps", "limitations"],
+  "properties": {
+    "status": {"const": "ok"},
+    "focal_id": {"type": "string"},
+    "benchmarks": {"type": "object"},
+    "focal_metrics": {"type": "object"},
+    "observable_gaps": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

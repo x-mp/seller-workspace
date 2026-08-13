@@ -1,0 +1,28 @@
+{
+  "focal": {
+    "id": "225139034",
+    "price": 1490,
+    "rating": 4.6,
+    "reviews": 120,
+    "images": 7,
+    "filled_attributes": 18
+  },
+  "competitors": [
+    {
+      "id": "competitor-1",
+      "price": 1390,
+      "rating": 4.8,
+      "reviews": 450,
+      "images": 10,
+      "filled_attributes": 24
+    },
+    {
+      "id": "competitor-2",
+      "price": 1590,
+      "rating": 4.7,
+      "reviews": 300,
+      "images": 8,
+      "filled_attributes": 22
+    }
+  ]
+}

@@ -1,2 +1,5 @@
 schema_version: 1
-tools: []
+tools:
+  - id: competitor-card-compare
+    path: competitor-card-compare
+    enabled: true

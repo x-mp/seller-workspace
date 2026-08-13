@@ -1,0 +1,29 @@
+schema_version: 1
+id: competitor-card-compare
+name: Сравнение карточек конкурентов
+version: 0.1.0
+status: pilot
+purpose: Детерминированно сравнить карточку продавца с выбранными конкурентами по переданным фактам.
+kind: cli
+image:
+  dockerfile: Dockerfile
+runtime:
+  timeout_seconds: 30
+  memory_mb: 128
+  cpus: 0.5
+  pids_limit: 32
+permissions:
+  network_hosts: []
+  data_platform_api: []
+  filesystem_read: []
+  filesystem_write: []
+  environment_names: []
+  secret_env_names: []
+  cabinet_write: false
+contracts:
+  input_schema: schemas/input.json
+  output_schema: schemas/output.json
+schedule:
+  enabled: false
+  expression: null
+  timezone: UTC

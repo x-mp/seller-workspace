@@ -1,0 +1,30 @@
+schema_version: 1
+tenant_id: default
+account_id: wb-main
+owner_interview:
+  status: not_started
+  required_sections:
+    - business_identity_and_experience
+    - legal_and_tax_structure
+    - sales_channels_and_fulfillment
+    - assortment_and_strategic_products
+    - manufacturing_and_procurement
+    - suppliers_and_lead_times
+    - costs_and_cash_cycle
+    - team_roles_and_approvals
+    - constraints_and_forbidden_actions
+    - external_services_and_data_sources
+    - goals_metrics_and_risk_tolerance
+business_map:
+  status: missing
+  owner_confirmation_required: true
+product_briefs:
+  status: missing
+  confirmed_count: 0
+cost_versions:
+  status: missing
+  confirmed_count: 0
+next_owner_action:
+  - Провести интервью владельца через skill grill-seller-owner.
+  - Положить подтверждающие документы в documents/inbox/.
+  - Выбрать первые 5-10 стратегических товаров для Product Brief и себестоимости.
