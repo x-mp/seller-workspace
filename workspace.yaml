@@ -10,6 +10,7 @@ policies:
   actions: business/policies/action-policy.yaml
 skill_directory: skills
 script_directory: scripts
+tool_directory: tools
 document_directory: documents
 process_directory: processes
 runtime: {data_directory: runtime-data, artifact_directory: artifacts, import_directory: imports}

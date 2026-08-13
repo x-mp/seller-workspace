@@ -1,0 +1,24 @@
+schema_version: 1
+id: replace-with-tool-id
+name: Короткое название
+version: 0.1.0
+status: draft
+purpose: Одна узкая операция и её проверяемый результат.
+kind: cli
+entrypoint: [python3, main.py]
+runtime:
+  timeout_seconds: 120
+permissions:
+  network_hosts: []
+  data_platform_api: []
+  filesystem_read: []
+  filesystem_write: []
+  environment_names: []
+  secret_env_names: []
+  cabinet_write: false
+contracts:
+  input_schema: schemas/input.json
+  output_schema: schemas/output.json
+commands:
+  healthcheck: [python3, main.py, --health]
+  test: [python3, -m, unittest, discover, -s, tests]
